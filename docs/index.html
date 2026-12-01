@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lura Project: build your own API gateway in Go</title>
+  <meta name="description" content="Lura is the open source Go framework for assembling high-performance, stateless API gateways from small, reusable components. A Linux Foundation project.">
+  <link rel="canonical" href="https://luraproject.org/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Lura Project">
+  <meta property="og:title" content="Lura Project: build your own API gateway in Go">
+  <meta property="og:description" content="The open source Go framework for assembling high-performance, stateless API gateways. A Linux Foundation project.">
+  <meta property="og:url" content="https://luraproject.org/">
+  <meta property="og:image" content="https://luraproject.org/images/share-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-77C4WHS94J"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-77C4WHS94J');
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap">
+      <div class="brand">
+        <a class="logo" href="/" aria-label="Lura Project home"><img src="/images/lura-logo-header.svg" alt="Lura" width="96" height="29"></a>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <a class="lf-logo" href="https://www.linuxfoundation.org/" aria-label="A Linux Foundation project"><img src="/images/linux-foundation.svg" alt="The Linux Foundation" width="73" height="24"></a>
+      </div>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#why">Why Lura</a></li>
+          <li><a href="#get-started">Get started</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#governance">Governance</a></li>
+          <li><a href="#community">Community</a></li>
+          <li><a href="#credits">Credits</a></li>
+          <li class="keep"><a class="gh" href="https://github.com/luraproject/lura">GitHub ↗</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">A Linux Foundation project</div>
+          <h1>Build your own <span class="grad-text">API gateway in Go.</span></h1>
+          <p class="lead">Lura is the open source framework for assembling high-performance, stateless API gateways from small, reusable components. The engine behind <a href="https://www.krakend.io">KrakenD</a>.</p>
+          <div class="code code-line">
+            <pre><code id="go-get">go get github.com/luraproject/lura/v3</code></pre>
+            <button class="copy" type="button" data-copy="go-get" hidden>Copy</button>
+          </div>
+          <div class="btns">
+            <a class="btn btn-primary" href="#get-started">Get started</a>
+            <a class="btn btn-ghost" href="#components">Browse components</a>
+          </div>
+        </div>
+        <div class="motif" aria-hidden="true">
+          <div class="chips">
+            <span class="chip"><span>GET</span>/products</span>
+            <span class="chip"><span>GET</span>/marketing-promos</span>
+            <span class="chip"><span>GET</span>/users/{id_user}</span>
+            <span class="chip"><span>GET</span>/shopping-cart/{id_user}</span>
+          </div>
+          <svg class="wires" viewBox="0 0 64 200" preserveAspectRatio="none">
+            <g fill="none" stroke="#6b7899" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round" vector-effect="non-scaling-stroke">
+              <path d="M0 22 C 32 22, 32 100, 64 100"/>
+              <path d="M0 74 C 32 74, 32 100, 64 100"/>
+              <path d="M0 126 C 32 126, 32 100, 64 100"/>
+              <path d="M0 178 C 32 178, 32 100, 64 100"/>
+            </g>
+          </svg>
+          <div class="node">/frontpage/<br>{id_user}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="wrap">
+        <div class="eyebrow">Why Lura</div>
+        <h2>Simple, stateless and fast by design.</h2>
+        <p class="intro">Lura is the engine of KrakenD and shares its philosophy: the gateway should be a thin, fast layer that does the API work once, so neither clients nor backends have to. Its design follows a short set of rules:</p>
+        <ul class="rules">
+          <li><a href="https://www.reactivemanifesto.org/">Reactive is key</a></li>
+          <li>Failing fast is better than succeeding slow</li>
+          <li>The simpler, the better</li>
+          <li>Everything is pluggable</li>
+          <li>Each request is processed in its own request-scoped context</li>
+        </ul>
+        <div class="cards cards--3">
+          <div class="card"><h3>Stateless</h3><p>No database and no coordination between nodes. Every instance works on its own, so you scale by adding instances.</p></div>
+          <div class="card"><h3>Declarative</h3><p>The configuration describes the whole service: endpoints, backends and the middlewares on each of them. Behavior is data you keep in version control, not code to deploy.</p></div>
+          <div class="card"><h3>Built once, served from memory</h3><p>At start-up Lura reads the configuration and builds a pipe for every endpoint. Requests find their handler directly, so adding endpoints doesn't slow the gateway down.</p></div>
+          <div class="card"><h3>Everything is pluggable</h3><p>Routers, proxies and middlewares are Go interfaces. Choose the router, stack only the middlewares you need, or write your own.</p></div>
+          <div class="card"><h3>Fail fast</h3><p>Failing fast is better than succeeding slow. Every request runs in its own context with timeouts, and work that can no longer help the client is cancelled.</p></div>
+          <div class="card"><h3>Not tied to HTTP</h3><p>Lura is a set of Go libraries for Layer 7 gateways. The same building blocks serve other transports, such as an RPC gateway.</p></div>
+        </div>
+
+        <div class="split why-example">
+          <div>
+            <h3 class="h3-lg">Aggregation: one request in, many backends out.</h3>
+            <p>Backend services are rarely shaped the way a user interface needs them. A mobile front page might need four calls. With a gateway built on Lura, the client makes one call to <code>lura.server/frontpage/{id_user}</code>: Lura calls the backends concurrently, merges the responses and returns only the fields the screen uses.</p>
+            <p>Clients stay isolated from backend contracts, and backends no longer each handle shared concerns such as authentication or rate limiting: the gateway does it once.</p>
+          </div>
+          <div class="code"><pre><code>api.store.server/products
+api.store.server/marketing-promos
+api.users.server/users/{id_user}
+api.users.server/shopping-cart/{id_user}</code></pre></div>
+        </div>
+        <figure class="figure figure--wide">
+          <svg class="diagram" viewBox="0 0 980 340" role="img" aria-labelledby="dg-t dg-d" xmlns="http://www.w3.org/2000/svg">
+<title id="dg-t">One call through Lura instead of four</title>
+<desc id="dg-d">A client makes one request, GET /frontpage/{id_user}, and receives 150 KB. Lura calls four backends concurrently: /products (300 KB), /marketing-promos (50 KB), /users/{id_user} (15 KB) and /shopping-cart/{id_user} (10 KB), then merges and trims the responses.</desc>
+<defs><marker id="dg-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3f67b1"/></marker></defs>
+<text x="20" y="100.0" class="dg-k">1 call · 150 KB</text>
+<text x="640" y="20" class="dg-k">4 concurrent calls · 375 KB</text>
+<rect x="20" y="134.0" width="150" height="72" rx="14" class="dg-box"/>
+<text x="95.0" y="166.0" text-anchor="middle" class="dg-t1">Client</text><text x="95.0" y="187.0" text-anchor="middle" class="dg-t2">mobile app</text>
+<line x1="180" y1="158.0" x2="390" y2="158.0" class="dg-line" marker-end="url(#dg-arrow)"/>
+<line x1="390" y1="182.0" x2="180" y2="182.0" class="dg-line" marker-end="url(#dg-arrow)"/>
+<text x="285.0" y="146.0" text-anchor="middle" class="dg-m">GET /frontpage/{id_user}</text>
+<text x="285.0" y="208.0" text-anchor="middle" class="dg-m dg-mut">150 KB</text>
+<rect x="400" y="110" width="120" height="120" rx="28" class="dg-node"/>
+<g transform="translate(427.1 137.1) scale(0.56)"><path transform="translate(-7.09 -63.69)" d="M65.91,63.69a58.81,58.81,0,1,0,58.81,58.81A58.88,58.88,0,0,0,65.91,63.69ZM95,80.52a51.49,51.49,0,0,1,6.37,5.23l-1,.57Q97.61,88,86.77,96.14q-8.55,6.49-14,8.31a18.29,18.29,0,0,1-14.91-.78q-1.84-.84-2.54-4.32a7.78,7.78,0,0,1,1.21-6.16q12.51,5.58,26.57-4.55C87.7,85.32,91.66,82.62,95,80.52ZM65.91,71.38a51.28,51.28,0,0,1,9.66.92Q72.14,75.66,68,79a41.39,41.39,0,0,1-5.08,3.33c-2.42,1.56-4.19,2.74-5.31,3.56q-6.09,4.8-6.8,10.83-.77,7.84,8.38,14.63,9.06,6.6,18.56,5.83a41.42,41.42,0,0,0,9-2.33q7.65-2.83,9.49-3.23a27.23,27.23,0,0,1,20,1.94,51.49,51.49,0,0,1,.78,8.93c0,.9,0,1.8-.07,2.69a15.15,15.15,0,0,0-11.3-4.67q-4.52.17-13.68,4.58t-14.86,4.46q-7.85,0-19.09-5.26,10.32,15.21,11.34,17.42a30.12,30.12,0,0,1,2.53,20.45,26.73,26.73,0,0,1-5.22,11.44h-.76a51.51,51.51,0,0,1-12.56-1.56,13,13,0,0,0,5.95-5.36q8.57-14.77-4.58-31-2.76-3.33-12.29-9.49-9-5.82-11.95-10,2.39,16.7-3.23,27.67A41.83,41.83,0,0,1,23,150.22a50.8,50.8,0,0,1-5.25-10.63A27.11,27.11,0,0,0,20,135a27.51,27.51,0,0,0,1.63-11.83q-.43-7.08-4.13-8.29a3.5,3.5,0,0,0-2.09-.05A51.21,51.21,0,0,1,65.91,71.38Zm36.41,87-1.41-.27a18.16,18.16,0,0,1-13.09-10.25q-4.21-8.48,2-14.77,3.54-3.77,10.35-3.07,7.35.9,7.21,7.45-7.12-6-10-.35a8.6,8.6,0,0,0-.81,5.08,6.59,6.59,0,0,0,2.12,4.62q3.66,3.47,9.95,3.79A52.2,52.2,0,0,1,102.32,158.34Zm-74.48-1.76q3-5,9.81-5.15,7.1-.12,9.19,5.42c-.85.09-2,.14-3.28.16a17.67,17.67,0,0,0-3.1.07c-2.23.2-3.83,1.49-4.83,3.89A9.18,9.18,0,0,0,35,163.2,51.77,51.77,0,0,1,27.84,156.58Z" fill="#3f67b1"/></g>
+<path d="M520 170.0 C 580 170.0, 580 58, 640 58" class="dg-wire"/>
+<rect x="640" y="34" width="320" height="48" rx="12" class="dg-box"/>
+<text x="656" y="63" class="dg-m"><tspan class="dg-verb">GET </tspan>/products</text>
+<text x="944" y="63" text-anchor="end" class="dg-m dg-mut">300 KB</text>
+<path d="M520 170.0 C 580 170.0, 580 134, 640 134" class="dg-wire"/>
+<rect x="640" y="110" width="320" height="48" rx="12" class="dg-box"/>
+<text x="656" y="139" class="dg-m"><tspan class="dg-verb">GET </tspan>/marketing-promos</text>
+<text x="944" y="139" text-anchor="end" class="dg-m dg-mut">50 KB</text>
+<path d="M520 170.0 C 580 170.0, 580 210, 640 210" class="dg-wire"/>
+<rect x="640" y="186" width="320" height="48" rx="12" class="dg-box"/>
+<text x="656" y="215" class="dg-m"><tspan class="dg-verb">GET </tspan>/users/{id_user}</text>
+<text x="944" y="215" text-anchor="end" class="dg-m dg-mut">15 KB</text>
+<path d="M520 170.0 C 580 170.0, 580 286, 640 286" class="dg-wire"/>
+<rect x="640" y="262" width="320" height="48" rx="12" class="dg-box"/>
+<text x="656" y="291" class="dg-m"><tspan class="dg-verb">GET </tspan>/shopping-cart/{id_user}</text>
+<text x="944" y="291" text-anchor="end" class="dg-m dg-mut">10 KB</text>
+</svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="get-started">
+      <div class="wrap">
+        <div class="eyebrow">Get started</div>
+        <h2>A gateway in one Go file.</h2>
+        <p class="intro">Lura is a Go library you include in your own application. This program reads a configuration file and serves every endpoint it declares, using the <code>gin</code> router:</p>
+        <div class="code"><pre><code>package main
+
+import (
+    "flag"
+    "log"
+    "os"
+
+    "github.com/luraproject/lura/v3/config"
+    "github.com/luraproject/lura/v3/logging"
+    "github.com/luraproject/lura/v3/proxy"
+    "github.com/luraproject/lura/v3/router/gin"
+)
+
+func main() {
+    port := flag.Int("p", 0, "Port of the service")
+    logLevel := flag.String("l", "ERROR", "Logging level")
+    debug := flag.Bool("d", false, "Enable the debug")
+    configFile := flag.String("c", "/etc/lura/configuration.json", "Path to the configuration filename")
+    flag.Parse()
+
+    parser := config.NewParser()
+    serviceConfig, err := parser.Parse(*configFile)
+    if err != nil {
+        log.Fatal("ERROR:", err.Error())
+    }
+    serviceConfig.Debug = serviceConfig.Debug || *debug
+    if *port != 0 {
+        serviceConfig.Port = *port
+    }
+
+    logger, _ := logging.NewLogger(*logLevel, os.Stdout, "[LURA]")
+
+    routerFactory := gin.DefaultFactory(proxy.DefaultFactory(logger), logger)
+
+    routerFactory.New().Run(serviceConfig)
+}</code></pre></div>
+        <ul class="links">
+          <li><a href="https://github.com/luraproject/lura/blob/master/docs/OVERVIEW.md">Architecture overview</a></li>
+          <li><a href="https://github.com/luraproject/lura/blob/master/docs/CONFIG.md">Configuration</a></li>
+          <li><a href="https://github.com/luraproject/lura/blob/master/docs/BENCHMARKS.md">Benchmarks</a></li>
+          <li><a href="https://pkg.go.dev/github.com/luraproject/lura/v3">Go reference</a></li>
+          <li><a href="https://github.com/luraproject/lura/releases">Releases</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="wrap">
+        <div class="eyebrow">Components</div>
+        <h2>Extend your gateway with components and middlewares.</h2>
+        <p class="intro">Lura is built to be extended: features come as components and middlewares, small Go modules you stack in your own gateway. The ones below build against Lura v3. Today the KrakenD team, Lura's main contributor, maintains all of them, and each repository explains how to wire it in.</p>
+        <div class="comp-groups">
+          <div class="comp-group">
+    <h3>Security</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-jose">krakend-jose</a><p>JSON Web Token (JWT) validation and signing, with key (JWK) fetching and caching.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-cors">krakend-cors</a><p>Cross-origin resource sharing (CORS) support.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-httpsecure">krakend-httpsecure</a><p>HTTP security headers and policies.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-botdetector">krakend-botdetector</a><p>Detects and rejects bots by their User-Agent.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-basicauth">krakend-basicauth</a><p>HTTP Basic authentication against bcrypt hashes.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/bloomfilter">bloomfilter</a><p>Rotating, distributed Bloom filter, used to revoke tokens.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-oauth2-clientcredentials">krakend-oauth2-clientcredentials</a><p>OAuth2 client credentials grant for calls to backends.</p></li>
+            </ul>
+  </div>
+          <div class="comp-group">
+    <h3>Traffic</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-ratelimit">krakend-ratelimit</a><p>Rate limiting for endpoints and backends.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-circuitbreaker">krakend-circuitbreaker</a><p>Circuit breaker for backends.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-httpcache">krakend-httpcache</a><p>Caches backend responses following their HTTP cache headers.</p></li>
+            </ul>
+  </div>
+          <div class="comp-group">
+    <h3>Logic and transformation</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-cel">krakend-cel</a><p>Accepts or rejects requests and responses with CEL expressions.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-lua">krakend-lua</a><p>Lua scripts that modify requests and responses.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-martian">krakend-martian</a><p>Request and response modifiers based on Google martian.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-jsonschema">krakend-jsonschema</a><p>Validates request bodies against a JSON Schema.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-xml">krakend-xml</a><p>XML encoding support.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-rss">krakend-rss</a><p>RSS feed encoding support.</p></li>
+            </ul>
+  </div>
+          <div class="comp-group">
+    <h3>Backends and messaging</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-amqp">krakend-amqp</a><p>AMQP (RabbitMQ) consumer, producer and async agent.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-pubsub">krakend-pubsub</a><p>Publish/subscribe backends: Kafka, NATS, RabbitMQ and cloud queues.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-lambda">krakend-lambda</a><p>Calls AWS Lambda functions as backends.</p></li>
+            </ul>
+  </div>
+          <div class="comp-group">
+    <h3>Observability</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-otel">krakend-otel</a><p>OpenTelemetry metrics and traces.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-metrics">krakend-metrics</a><p>Metrics collection for the router, proxy and backend layers.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-gologging">krakend-gologging</a><p>Logger.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-logstash">krakend-logstash</a><p>JSON log format for Logstash.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-gelf">krakend-gelf</a><p>GELF (Graylog) log writer.</p></li>
+            </ul>
+  </div>
+          <div class="comp-group">
+    <h3>Configuration and tooling</h3>
+    <ul>
+              <li class="comp"><a href="https://github.com/krakend/krakend-flexibleconfig">krakend-flexibleconfig</a><p>Builds the configuration from templates, settings files and partials.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-koanf">krakend-koanf</a><p>Configuration parser based on koanf.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-cobra">krakend-cobra</a><p>Command-line interface based on cobra.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-audit">krakend-audit</a><p>Audits a configuration and returns security recommendations.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-config2dot">krakend-config2dot</a><p>Turns a configuration into a Graphviz graph.</p></li>
+              <li class="comp"><a href="https://github.com/krakend/krakend-postman">krakend-postman</a><p>Generates a Postman collection from a configuration.</p></li>
+            </ul>
+  </div>
+        </div>
+        <div class="cta">
+          <div>
+            <h3>Built a component or middleware for Lura?</h3>
+            <p>Add it to this list. The site is a single HTML file, so it takes one line: edit the page on GitHub and open a pull request with your module, its repository and a short description.</p>
+          </div>
+          <div class="btns">
+            <a class="btn btn-primary" href="https://github.com/luraproject/luraproject.org/edit/master/docs/index.html">Add your component</a>
+            <a class="btn btn-ghost" href="https://github.com/luraproject/luraproject.org/issues/new">Suggest one in an issue</a>
+          </div>
+        </div>
+        <div class="readymade">
+          <div>
+            <h3>Prefer a ready-made gateway?</h3>
+            <p><a href="https://github.com/krakend/krakend-ce">KrakenD Community Edition</a> is built on Lura and ships with many of these components, assembled into a single binary you configure with a JSON file instead of Go code. It is available as a <a href="https://hub.docker.com/_/krakend">Docker Official Image</a>:</p>
+            <div class="code code-line"><pre><code>docker run -it -p "8080:8080" krakend</code></pre></div>
+            <p class="small">Also as binaries and packages for several platforms: see <a href="https://www.krakend.io/download/">downloads</a> and the <a href="https://www.krakend.io/open-source/">KrakenD Community Edition</a> page.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="governance">
+      <div class="wrap">
+        <div class="eyebrow">Governance</div>
+        <h2>A Linux Foundation project.</h2>
+        <p class="intro">Lura has been hosted by the <a href="https://www.linuxfoundation.org/">Linux Foundation</a> since 2021, when the KrakenD team donated the framework (<a href="https://www.linuxfoundation.org/press/press-release/open-source-api-gateway-krakend-becomes-linux-foundation-project">announcement</a>). It is governed by its Technical Charter and follows the <a href="https://lfprojects.org/policies/code-of-conduct/">LF Projects Code of Conduct</a>.</p>
+        <div class="cards">
+          <div class="card">
+            <h3><a href="/pdf/Lura-Technical-Charter-v1.pdf">Technical Charter (PDF)</a></h3>
+            <p>Adopted on April 14, 2021. It covers:</p>
+            <ol class="list">
+              <li>Mission and scope of the project</li>
+              <li>Technical Steering Committee</li>
+              <li>TSC voting</li>
+              <li>Compliance with policies</li>
+              <li>Community assets</li>
+              <li>General rules and operations</li>
+              <li>Intellectual property policy</li>
+              <li>Amendments</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="eyebrow">Community</div>
+        <h2>Built in the open.</h2>
+        <div class="cards">
+          <div class="card"><h3><a href="https://github.com/luraproject/lura/issues">Issues</a></h3><p>The preferred place for bugs, feature requests and questions.</p></div>
+          <div class="card"><h3><a href="https://github.com/luraproject/lura/blob/master/CONTRIBUTING.md">Contributing</a></h3><p>Pull requests are welcome. Discuss larger changes in an issue first.</p></div>
+          <div class="card"><h3><a href="https://github.com/luraproject/lura/blob/master/SECURITY.md">Security</a></h3><p>Report vulnerabilities privately, as the security policy explains.</p></div>
+          <div class="card"><h3><a href="https://invite.slack.golangbridge.org/">Slack</a></h3><p>Join <code>#lura</code> on the Gophers Slack.</p></div>
+        </div>
+        <p style="margin-top:1.2rem">Please don't contact individual project members for support.</p>
+      </div>
+    </section>
+    <section class="section section--alt" id="credits">
+      <div class="wrap">
+        <div class="eyebrow">Credits</div>
+        <h2>The people behind Lura.</h2>
+        <div class="cards cards--3">
+          <div class="card"><h3>Founders</h3><p>Lura began in 2016 as the KrakenD framework, created by Daniel López, Daniel Ortiz and Albert Lombarte, the founders of KrakenD.</p></div>
+          <div class="card"><h3>The name</h3><p>Proposed by Carmela Rubiños. Lura is <a href="https://academia.gal/dicionario/-/termo/lura">Galician for squid</a>, a fitting name for the engine of KrakenD, which is named after the Kraken, the giant sea creature of Norse legend. Lura is the Kraken's offspring, and its logo draws those many arms, each reaching a different backend.</p></div>
+          <div class="card"><h3>The Linux Foundation</h3><p>Scott Nicholas, of the Linux Foundation, facilitated the project's move to the Linux Foundation in 2021.</p></div>
+          <div class="card"><h3>Launch partners</h3><p>99P Labs (backed by Honda), Ardan Studios, Hepsiburada, Openroom, Postman, Skalena and Stayforlong supported the project's launch at the Linux Foundation in 2021 (<a href="https://www.linuxfoundation.org/press/press-release/open-source-api-gateway-krakend-becomes-linux-foundation-project">announcement</a>).</p></div>
+          <div class="card"><h3>Contributors</h3><p>Major contributions from David Hontecillas and Jorge Tarrero, and from <a href="https://github.com/luraproject/lura/graphs/contributors">everyone who has sent code, reviews and issues</a>. Thank you.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>Copyright © Lura Project a Series of LF Projects, LLC. For web site terms of use, trademark policy and other project policies please see <a href="https://lfprojects.org">https://lfprojects.org</a>. Licensed under Apache 2.0. <a href="https://github.com/luraproject/lura">GitHub</a></p>
+      <a href="https://www.linuxfoundation.org/" aria-label="The Linux Foundation"><img class="lf" src="/images/linux-foundation.svg" alt="The Linux Foundation" width="104" height="34"></a>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(function (b) {
+      if (!navigator.clipboard) return;
+      b.hidden = false;
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent).then(function () {
+          b.textContent = 'Copied';
+          setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
