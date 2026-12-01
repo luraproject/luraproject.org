@@ -1,25 +1,27 @@
-<img src="./static/images/lura-logo-header.svg" width="300" />
+<img src="./docs/images/lura-logo-header.svg" width="300" />
 
-# The Lura Project Website
+# The Lura Project website
 
-## Install
+The source of [luraproject.org](https://luraproject.org): a single static page with no build step.
 
+## Editing
 
-### Install dependencies
+Everything the site serves is in `docs/`:
+
+- `docs/index.html`: the page
+- `docs/assets/site.css`: the styles (the palette is at the top, as CSS variables)
+- `docs/images/`, `docs/pdf/`: images and the Technical Charter
+
+Two files are embedded by the [Lura repository README](https://github.com/luraproject/lura), so keep them at their paths: `docs/images/lura-logo-header.svg` and `docs/images/docs/lura-gateway.png`.
+
+## Preview
+
 ```shell
-$ make install
+python3 -m http.server -d docs 8080
 ```
 
-### Start Hugo in you local environment
-```shell
-$ make start
-```
-_It will dynamically build your static assets (CSS / Images) based on PostCSS & Hugo Pipelines_
+Then open http://localhost:8080.
 
-Uses Tailwind CSS framework (https://tailwindcss.com/)
+## Publishing
 
-
-### Build whole static website into /docs folder 
-```shell
-$ make build
-```
+GitHub Pages serves the `docs/` folder of the `master` branch. Push to `master` and the site updates.
